@@ -20,7 +20,7 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-char *ft_read_stash(char *stash, int fd)
+char	*ft_read_stash(char *stash, int fd)
 {
 	ssize_t bytes_read;
 	char *buffer;
@@ -58,7 +58,7 @@ char *ft_read_stash(char *stash, int fd)
 	return (stash);
 }
 
-char *ft_building_line(char *stash)
+char	*ft_building_line(char *stash)
 {
 	size_t line_len;
 	size_t i_line;
@@ -82,12 +82,12 @@ char *ft_building_line(char *stash)
 	return (line);
 }
 
-char *ft_update_stash(char *stash, char *line)
+char	*ft_update_stash(char *stash, char *line)
 {
-	char *new_stash;
-	size_t i_final;
-	size_t return_len;
-	size_t line_len;
+	char	*new_stash;
+	size_t	i_final;
+	size_t	return_len;
+	size_t	line_len;
 
 	line_len = ft_strlen(line);
 	return_len = 0;
@@ -118,12 +118,12 @@ char *ft_update_stash(char *stash, char *line)
 	return (stash);
 }
 
-char *ft_rebuild_stash(char *stash, char *buffer, size_t bytes_read)
+char	*ft_rebuild_stash(char *stash, char *buffer, size_t bytes_read)
 {
-	size_t j_cpy;
-	size_t j_join;
-	size_t stash_len;
-	char *new_stash;
+	size_t	j_cpy;
+	size_t	j_join;
+	size_t	stash_len;
+	char	*new_stash;
 
 	stash_len = ft_strlen(stash);
 	new_stash = malloc(stash_len + (size_t)bytes_read + 1);
