@@ -2,7 +2,6 @@
 char *get_next_line(int fd)
 {
 	static char *stash;
-	size_t line_len;
 	char *line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
@@ -16,12 +15,11 @@ char *get_next_line(int fd)
 	if (!line)
 		return (NULL);
 //Atualização do stash
-	line_len = ft_strlen(line);
-	stash = ft_update_stash(stash, line_len);
+	stash = ft_update_stash(stash, line);
 	return (line);
 }
 
-static char *ft_read_stash(char *stash, int fd)
+char *ft_read_stash(char *stash, int fd)
 {
 	ssize_t bytes_read;
 	char *buffer;
@@ -29,13 +27,18 @@ static char *ft_read_stash(char *stash, int fd)
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (buffer == NULL)
 		return (NULL);
-	while (1)
+	bytes_read = 1;
+	while (bytes_read > 0)
 	{
 		if (ft_strchr(stash, '\n'))
 			break;
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read <= 0)
-			break;
+		if (bytes_read < 0)
+		{
+			free(buffer);
+			free(stash);
+			return (NULL);
+		}
 		buffer[bytes_read] = '\0';
 		stash = ft_rebuild_stash(stash, buffer, bytes_read);
 		if (stash == NULL)
@@ -54,7 +57,7 @@ static char *ft_read_stash(char *stash, int fd)
 	return (stash);
 }
 
-static char *ft_building_line(char *stash)
+char *ft_building_line(char *stash)
 {
 	size_t line_len;
 	size_t i_line;
@@ -78,12 +81,14 @@ static char *ft_building_line(char *stash)
 	return (line);
 }
 
-static char *ft_update_stash(char *stash, size_t line_len)
+char *ft_update_stash(char *stash, char *line)
 {
 	char *new_stash;
 	size_t i_final;
 	size_t return_len;
+	size_t line_len;
 
+	line_len = ft_strlen(line);
 	return_len = 0;    
 	while (stash[line_len + return_len])
 		return_len++;
@@ -112,7 +117,7 @@ static char *ft_update_stash(char *stash, size_t line_len)
 	return (stash);
 }
 
-static char *ft_rebuild_stash(char *stash, char *buffer, size_t bytes_read)
+char *ft_rebuild_stash(char *stash, char *buffer, size_t bytes_read)
 {
 	size_t j_cpy;
 	size_t j_join;
